@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Reserve Vehicle</title></head>
+<body>
+<h1>Reserve <span th:text="${vehicle.make + ' ' + vehicle.model}"></span></h1>
+<p>Daily rate: $<span th:text="${vehicle.dailyRate}"></span></p>
+<p style="color:red" th:if="${error}" th:text="${error}"></p>
+
+<form th:action="@{/bookings}" method="post">
+    <input type="hidden" name="vehicleId" th:value="${vehicle.id}">
+    <label>Your name <input type="text" name="customerName" required></label><br>
+    <label>Start <input type="date" name="startDate" required></label><br>
+    <label>End <input type="date" name="endDate" required></label><br>
+    <button type="submit">Reserve</button>
+    <a th:href="@{/vehicles}">Cancel</a>
+</form>
+</body>
+</html>

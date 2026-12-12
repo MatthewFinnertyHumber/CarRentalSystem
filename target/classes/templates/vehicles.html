@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Vehicle Rental Fleet</title>
+</head>
+<body>
+
+<a th:href="@{/bookings}">Rental History</a>
+
+<h2>Vehicle Rental Fleet</h2>
+
+<form method="get" th:action="@{/vehicles}">
+    <input type="text" name="keyword" th:value="${keyword}" placeholder="Search make or model">
+
+    <select name="category">
+        <option value="">All Categories</option>
+        <option th:each="c : ${categories}" th:value="${c}" th:text="${c}" th:selected="${c == category}"></option>
+    </select>
+
+    <select name="available">
+        <option value="">All Statuses</option>
+        <option value="true" th:selected="${available == true}">Available</option>
+        <option value="false" th:selected="${available == false}">Unavailable</option>
+    </select>
+
+    <input type="number" step="0.01" name="minRate" th:value="${minRate}" placeholder="Min Rate">
+    <input type="number" step="0.01" name="maxRate" th:value="${maxRate}" placeholder="Max Rate">
+    <input type="number" name="year" th:value="${year}" placeholder="Model Year">
+
+    <input type="hidden" name="size" th:value="${size}">
+    <input type="hidden" name="sortField" th:value="${sortField}">
+    <input type="hidden" name="sortDir" th:value="${sortDir}">
+
+    <button type="submit">Search</button>
+    <a th:href="@{/vehicles}">
+        <button type="button">Reset</button>
+    </a>
+</form>
+
+<p th:if="${error}" th:text="${error}" style="color:red;"></p>
+
+<p>Per page:
+    <a th:href="@{/vehicles(page=0, size=5, sortField=${sortField}, sortDir=${sortDir}, keyword=${keyword}, category=${category}, available=${available}, minRate=${minRate}, maxRate=${maxRate}, year=${year})}"
+       th:style="${size == 5} ? 'font-weight:bold'">5</a> |
+    <a th:href="@{/vehicles(page=0, size=10, sortField=${sortField}, sortDir=${sortDir}, keyword=${keyword}, category=${category}, available=${available}, minRate=${minRate}, maxRate=${maxRate}, year=${year})}"
+       th:style="${size == 10} ? 'font-weight:bold'">10</a> |
+    <a th:href="@{/vehicles(page=0, size=20, sortField=${sortField}, sortDir=${sortDir}, keyword=${keyword}, category=${category}, available=${available}, minRate=${minRate}, maxRate=${maxRate}, year=${year})}"
+       th:style="${size == 20} ? 'font-weight:bold'">20</a>
+</p>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>
+            <a th:href="@{/vehicles(page=${currentPage}, size=${size}, sortField='make', sortDir=${sortField == 'make' ? reverseSortDir : 'asc'}, keyword=${keyword}, category=${category}, available=${available}, minRate=${minRate}, maxRate=${maxRate}, year=${year})}">Make</a>
+            <span th:if="${sortField == 'make'}" th:text="${sortDir == 'asc'} ? '▲' : '▼'"></span>
+        </th>
+        <th>
+            <a th:href="@{/vehicles(page=${currentPage}, size=${size}, sortField='model', sortDir=${sortField == 'model' ? reverseSortDir : 'asc'}, keyword=${keyword}, category=${category}, available=${available}, minRate=${minRate}, maxRate=${maxRate}, year=${year})}">Model</a>
+            <span th:if="${sortField == 'model'}" th:text="${sortDir == 'asc'} ? '▲' : '▼'"></span>
+        </th>
+        <th>
+            <a th:href="@{/vehicles(page=${currentPage}, size=${size}, sortField='category', sortDir=${sortField == 'category' ? reverseSortDir : 'asc'}, keyword=${keyword}, category=${category}, available=${available}, minRate=${minRate}, maxRate=${maxRate}, year=${year})}">Category</a>
+            <span th:if="${sortField == 'category'}" th:text="${sortDir == 'asc'} ? '▲' : '▼'"></span>
+        </th>
+        <th>
+            <a th:href="@{/vehicles(page=${currentPage}, size=${size}, sortField='modelYear', sortDir=${sortField == 'modelYear' ? reverseSortDir : 'asc'}, keyword=${keyword}, category=${category}, available=${available}, minRate=${minRate}, maxRate=${maxRate}, year=${year})}">Year</a>
+            <span th:if="${sortField == 'modelYear'}" th:text="${sortDir == 'asc'} ? '▲' : '▼'"></span>
+        </th>
+        <th>
+            <a th:href="@{/vehicles(page=${currentPage}, size=${size}, sortField='dailyRate', sortDir=${sortField == 'dailyRate' ? reverseSortDir : 'asc'}, keyword=${keyword}, category=${category}, available=${available}, minRate=${minRate}, maxRate=${maxRate}, year=${year})}">Daily
+                Rate</a>
+            <span th:if="${sortField == 'dailyRate'}" th:text="${sortDir == 'asc'} ? '▲' : '▼'"></span>
+        </th>
+        <th>Status</th>
+        <th>Reserve</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="v : ${vehicles}">
+        <td th:text="${v.make}"></td>
+        <td th:text="${v.model}"></td>
+        <td th:text="${v.category}"></td>
+        <td th:text="${v.modelYear}"></td>
+        <td th:text="'$' + ${#numbers.formatDecimal(v.dailyRate, 1, 2)}"></td>
+        <td th:text="${v.available} ? 'Available' : 'Unavailable'"
+            th:style="${v.available} ? 'color:green;' : 'color:red;'"></td>
+        <td><a th:if="${v.available}" th:href="@{/bookings/new(vehicleId=${v.id})}">Reserve</a></td>
+    </tr>
+    </tbody>
+</table>
+
+<p th:if="${vehicles.isEmpty() and error == null}">No vehicles match your search.</p>
+
+<br>
+
+<div th:if="${totalPages > 0}">
+    <a th:if="${currentPage > 0}"
+       th:href="@{/vehicles(page=${currentPage - 1}, size=${size}, sortField=${sortField}, sortDir=${sortDir}, keyword=${keyword}, category=${category}, available=${available}, minRate=${minRate}, maxRate=${maxRate}, year=${year})}">Previous</a>
+    <span th:unless="${currentPage > 0}" style="color:gray;">Previous</span>
+
+    <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+        <a th:if="${i != currentPage}"
+           th:href="@{/vehicles(page=${i}, size=${size}, sortField=${sortField}, sortDir=${sortDir}, keyword=${keyword}, category=${category}, available=${available}, minRate=${minRate}, maxRate=${maxRate}, year=${year})}"
+           th:text="${i + 1}"></a>
+        <strong th:if="${i == currentPage}" th:text="${i + 1}"></strong>
+    </span>
+
+    <a th:if="${currentPage < totalPages - 1}"
+       th:href="@{/vehicles(page=${currentPage + 1}, size=${size}, sortField=${sortField}, sortDir=${sortDir}, keyword=${keyword}, category=${category}, available=${available}, minRate=${minRate}, maxRate=${maxRate}, year=${year})}">Next</a>
+    <span th:unless="${currentPage < totalPages - 1}" style="color:gray;">Next</span>
+</div>
+
+<p th:if="${totalPages > 0}">
+    Page <span th:text="${currentPage + 1}"></span> of <span th:text="${totalPages}"></span>
+    (Total Vehicles: <span th:text="${totalItems}"></span>)
+</p>
+
+</body>
+</html>

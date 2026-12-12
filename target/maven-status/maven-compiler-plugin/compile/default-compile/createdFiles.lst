@@ -1,0 +1,9 @@
+com/example/vehiclerental/service/BookingService.class
+com/example/vehiclerental/repository/VehicleRepository.class
+com/example/vehiclerental/VehiclerentalApplication.class
+com/example/vehiclerental/model/Vehicle.class
+com/example/vehiclerental/model/Booking.class
+com/example/vehiclerental/controller/BookingController.class
+com/example/vehiclerental/controller/VehicleController.class
+com/example/vehiclerental/repository/BookingRepository.class
+com/example/vehiclerental/service/VehicleService.class

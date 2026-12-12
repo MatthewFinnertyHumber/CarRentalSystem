@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Rental History</title></head>
+<body>
+<h1>Rental History</h1>
+<p style="color:green" th:if="${success}" th:text="${success}"></p>
+
+<table border="1">
+    <tr><th>Vehicle</th><th>Customer</th><th>Start</th><th>End</th><th>Total</th></tr>
+    <tr th:each="b : ${bookings.content}">
+        <td th:text="${b.vehicle.make + ' ' + b.vehicle.model}"></td>
+        <td th:text="${b.customerName}"></td>
+        <td th:text="${b.startDate}"></td>
+        <td th:text="${b.endDate}"></td>
+        <td th:text="${'$' + #numbers.formatDecimal(b.totalCost, 1, 2)}"></td>
+    </tr>
+</table>
+<p th:if="${bookings.empty}">No bookings yet.</p>
+
+<a th:if="${bookings.hasPrevious()}" th:href="@{/bookings(page=${bookings.number - 1})}">Previous</a>
+<a th:if="${bookings.hasNext()}" th:href="@{/bookings(page=${bookings.number + 1})}">Next</a>
+<p>Page <span th:text="${bookings.number + 1}"></span> of <span th:text="${bookings.totalPages}"></span></p>
+<a th:href="@{/vehicles}">Back to fleet</a>
+</body>
+</html>
