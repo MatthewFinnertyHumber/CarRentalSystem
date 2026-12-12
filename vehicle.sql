@@ -1,47 +1,8 @@
--- phpMyAdmin SQL Dump
--- version 5.2.1
--- https://www.phpmyadmin.net/
---
--- Host: localhost
--- Generation Time: Nov 07, 2026 at 11:37 PM
--- Server version: 10.4.28-MariaDB
--- PHP Version: 8.0.28
-
-SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-START TRANSACTION;
-SET time_zone = "+00:00";
-
-
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
-
---
--- Database: `vehicle_rental`
---
-
--- --------------------------------------------------------
-
---
--- Table structure for table `vehicle`
---
-
-CREATE TABLE `vehicle` (
-  `id` int(11) NOT NULL,
-  `available` bit(1) NOT NULL,
-  `category` varchar(255) NOT NULL,
-  `daily_rate` double NOT NULL,
-  `make` varchar(255) NOT NULL,
-  `model` varchar(255) NOT NULL,
-  `model_year` int(11) NOT NULL
-) ;
-
---
--- Dumping data for table `vehicle`
---
-
-INSERT INTO `vehicle` (`id`, `available`, `category`, `daily_rate`, `make`, `model`, `model_year`) VALUES
+CREATE DATABASE IF NOT EXISTS car_rental;
+USE car_rental;
+CREATE TABLE IF NOT EXISTS vehicle (id INT AUTO_INCREMENT PRIMARY KEY, available BIT(1) NOT NULL, category VARCHAR(255) NOT NULL, daily_rate DOUBLE NOT NULL, make VARCHAR(255) NOT NULL, model VARCHAR(255) NOT NULL, model_year INT NOT NULL);
+CREATE TABLE IF NOT EXISTS booking (id INT AUTO_INCREMENT PRIMARY KEY, customer_name VARCHAR(255) NOT NULL, start_date DATE NOT NULL, end_date DATE NOT NULL, total_cost DOUBLE NOT NULL, vehicle_id INT NOT NULL, FOREIGN KEY (vehicle_id) REFERENCES vehicle(id), INDEX booking_dates (vehicle_id,start_date,end_date));
+INSERT IGNORE INTO `vehicle` (`id`, `available`, `category`, `daily_rate`, `make`, `model`, `model_year`) VALUES
 (1, b'1', 'Sedan', 49.99, 'Toyota', 'Corolla', 2022),
 (2, b'1', 'Sedan', 54.99, 'Honda', 'Civic', 2023),
 (3, b'0', 'Sedan', 45, 'Hyundai', 'Elantra', 2021),
@@ -73,27 +34,3 @@ INSERT INTO `vehicle` (`id`, `available`, `category`, `daily_rate`, `make`, `mod
 (29, b'1', 'Van', 150, 'Mercedes-Benz', 'Sprinter', 2022),
 (30, b'0', 'Van', 115, 'Kia', 'Carnival', 2023);
 
---
--- Indexes for dumped tables
---
-
---
--- Indexes for table `vehicle`
---
-ALTER TABLE `vehicle`
-  ADD PRIMARY KEY (`id`);
-
---
--- AUTO_INCREMENT for dumped tables
---
-
---
--- AUTO_INCREMENT for table `vehicle`
---
-ALTER TABLE `vehicle`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-COMMIT;
-
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
