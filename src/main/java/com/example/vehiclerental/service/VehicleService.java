@@ -36,7 +36,7 @@ public class VehicleService {
 
     public Page<Vehicle> search(String keyword, String category, Boolean available,
                                 Double minRate, Double maxRate, Integer year,
-                                int page, int size, String sortField, String sortDir) {
+                                int page, int size, String sortField, String sortDir, java.time.LocalDate start, java.time.LocalDate end) {
 
         if (keyword != null && keyword.isBlank()) keyword = null;
         if (category != null && category.isBlank()) category = null;
@@ -51,12 +51,12 @@ public class VehicleService {
 
         Pageable pageable = PageRequest.of(page, size, sort);
         Page<Vehicle> result = repository.search(keyword, category, available,
-                minRate, maxRate, year, pageable);
+                minRate, maxRate, year, start, end, pageable);
 
         if (result.getTotalPages() > 0 && page >= result.getTotalPages()) {
             pageable = PageRequest.of(result.getTotalPages() - 1, size, sort);
             result = repository.search(keyword, category, available,
-                    minRate, maxRate, year, pageable);
+                    minRate, maxRate, year, start, end, pageable);
         }
         return result;
     }

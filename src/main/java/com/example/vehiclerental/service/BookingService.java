@@ -23,12 +23,15 @@ public class BookingService {
         this.vehicleRepository = vehicleRepository;
     }
 
+    @org.springframework.transaction.annotation.Transactional
     public Booking reserve(int vehicleId, String customerName,
                            LocalDate start, LocalDate end) {
-        Vehicle v = vehicleRepository.findById(vehicleId)
+        Vehicle v = vehicleRepository.lockById(vehicleId)
             .orElseThrow(() -> new IllegalArgumentException("Vehicle not found."));
         if (!Boolean.TRUE.equals(v.getAvailable()))
             throw new IllegalStateException("This vehicle is not available for rental.");
+        if (customerName == null || customerName.isBlank() || customerName.length() > 255 || start == null || end == null)
+            throw new IllegalArgumentException("Enter a valid name and dates.");
         if (start.isBefore(LocalDate.now()))
             throw new IllegalArgumentException("Start date cannot be in the past.");
         if (end.isBefore(start))
@@ -48,6 +51,6 @@ public class BookingService {
 
     public Page<Booking> history(int page) {
         return bookingRepository.findAll(
-            PageRequest.of(page, 10, Sort.by("startDate").descending()));
+            PageRequest.of(Math.max(0, page), 10, Sort.by("startDate").descending()));
     }
 }

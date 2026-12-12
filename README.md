@@ -1,47 +1,20 @@
-# Vehicle Rental Fleet - Assignment 3 (CPAN 228)
+# CPAN 228 Group 5 – Car Rental Management System
+Yasser Geelle and Matthew Finnerty
 
-Student: Matthew Finnerty
+## Run locally
+Install Java 21 and MySQL Server 8 (not Oracle Live SQL). Execute vehicle.sql in MySQL Workbench. Set your MySQL username and password in application.properties. Open the project in IntelliJ and run VehiclerentalApplication, or use `mvnw.cmd spring-boot:run` on Windows. Open http://localhost:8080/vehicles.
 
-## What it does
-A Spring Boot web app that shows vehicle rental records from a MySQL
-database. It has pagination, sorting, searching and filtering.
+## Changes added to Matthew's project
+Admin inventory add/edit/delete, date availability filtering, REST endpoints, JDBC fleet summary, responsive CSS, JavaScript confirmation, transactional booking protection and complete schema. Existing fleet search, pagination, booking and history are retained. Admin is a demonstration page without authentication; vehicles with bookings cannot be deleted to preserve history.
 
-## What you need
-- Java 21
-- XAMPP, with Apache and MySQL running
-- IntelliJ IDEA
+## Screenshot checklist (capture after running)
+1. Fleet and brand/type search.
+2. Date availability search.
+3. Reservation form and successful booking in history.
+4. Attempt overlapping booking and capture rejection.
+5. Admin add, edit and delete a vehicle without bookings.
+6. Open /api/summary and /api/vehicles to show JSON.
+Expected initial fleet: 30 vehicles, 22 enabled. Toyota Corolla at $49.99/day costs $149.97 for three inclusive days. These are expected results, not live test evidence.
 
-## How to set up the database
-1. Start Apache and MySQL in XAMPP.
-2. Open http://localhost/phpmyadmin
-3. Create an empty database called `vehicle_rental`.
-4. Run the app once (see below). It creates the `vehicle` table by itself.
-5. In phpMyAdmin, click the `vehicle_rental` database, open the SQL tab,
-   paste the contents of `vehicle.sql`, and click Go.
-   This adds 30 vehicles.
-
-## Database settings
-These are in `src/main/resources/application.properties`:
-- URL: jdbc:mysql://localhost:3306/vehicle_rental
-- Username: root
-- Password: (empty)
-
-## How to run
-1. Open the project in IntelliJ.
-2. Run `VehiclerentalApplication`.
-3. Go to http://localhost:8080/vehicles
-
-## Features
-- 5, 10 or 20 vehicles per page
-- Sort by make, model, category, year or daily rate (ascending or descending)
-- Search by make or model
-- Filter by category, availability, daily rate range and model year
-- All filters work together with sorting and pagination
-
-## AI use
-I used AI tools to assist with this assignment,
-including explaining concepts, helping structure and write parts of the
-code (the filter query, service class and Thymeleaf template), creating
-sample data, and checking my work against the brief. I set up the
-database, reviewed and corrected the code, and tested the application
-myself.
+## GitHub
+Apply the supplied patch from the root of Matthew's repository, on a new branch. Review the changes before committing. Do not commit database passwords, target or IDE files. AI assisted with the added implementation; review and test it before submission.

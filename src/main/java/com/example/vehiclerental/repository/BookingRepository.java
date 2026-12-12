@@ -8,6 +8,8 @@ import java.time.LocalDate;
 
 public interface BookingRepository extends JpaRepository<Booking, Integer> {
 
+    boolean existsByVehicleId(int vehicleId);
+
     @Query("select count(b) > 0 from Booking b " +
            "where b.vehicle.id = :vehicleId " +
            "and b.startDate <= :end and b.endDate >= :start")
